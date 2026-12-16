@@ -34,3 +34,5 @@ jobs:
         with:
           name: yaseen-ai-video-editor-apk
           path: bin/*. apk 
+# (str) Android build tools version to use (if empty, latest installed is used)
+android.build_tools_version = 34.0.0
