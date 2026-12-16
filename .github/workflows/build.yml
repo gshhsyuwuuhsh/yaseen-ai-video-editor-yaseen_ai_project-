@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -21,9 +22,9 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
-          python3 -m pip install --upgrade pip wheel setuptools
-          python3 -m pip install "cython<3.0" buildozer
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev cmake libffi-dev libssl-dev
+          python3 -m pip install --break-system-packages --upgrade pip wheel setuptools
+          python3 -m pip install --break-system-packages "cython<3.0" buildozer
 
       - name: Build Debug APK
         run: buildozer android debug
@@ -32,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: yaseen-ai-video-editor-apk
-          path: bin/*.ap
+          path: bin/*. apk 
